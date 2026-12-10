@@ -8,6 +8,7 @@ import {
   validateScoringRules,
   DEFAULT_TIEBREAK,
   type TournamentStatus,
+  type TiebreakKey,
 } from '@booyah/shared';
 import { errorUrl } from '@/lib/config';
 import { istLocalToIso } from '@/lib/format';
@@ -35,7 +36,7 @@ function slugify(title: string): string {
 
 type Parsed =
   | { ok: false; error: string }
-  | { ok: true; values: ReturnType<typeof normalize>; rules: { placementPoints: number[]; killPoints: number } };
+  | { ok: true; values: ReturnType<typeof normalize>; rules: { placementPoints: number[]; killPoints: number; tiebreak: TiebreakKey[] } };
 
 function normalize(v: ReturnType<typeof tournamentSchema.parse>) {
   return {
