@@ -1,0 +1,13 @@
+{
+  "name": "booyah-league",
+  "private": true,
+  "version": "0.1.0",
+  "description": "BOOYAH LEAGUE - Free Fire and Free Fire MAX esports tournament platform",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w @booyah/web",
+    "build": "npm run build -w @booyah/web",
+    "typecheck": "npm run typecheck -w @booyah/web && npm run typecheck -w @booyah/shared",
+    "test": "npm run test -w @booyah/shared"
+  }
+}

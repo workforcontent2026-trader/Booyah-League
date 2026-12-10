@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .glass {
+    @apply rounded-card border border-border bg-surface/60 backdrop-blur-md;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-button bg-brand-orange px-5 py-3
+      font-display text-sm font-semibold uppercase tracking-wider text-background
+      shadow-glow transition hover:brightness-110 focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-brand-orange;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-button border border-brand-purple/60
+      px-5 py-3 font-display text-sm font-semibold uppercase tracking-wider text-text
+      transition hover:bg-brand-purple/20;
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-background text-text antialiased;
+  }
+  body {
+    @apply font-body min-h-screen;
+  }
+}
