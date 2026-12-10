@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { FORMAT_LABELS, GAME_LABELS, MODE_LABELS } from '@booyah/shared';
+import { GAME_LABELS, MODE_LABELS } from '@booyah/shared';
 import { TournamentCard, type TournamentSummary } from '@/components/TournamentCard';
+import { EmptyState, PageHeader } from '@/components/ui';
 import { createClient } from '@/lib/supabase/server';
 import { param, type SearchParams } from '@/lib/params';
 
@@ -25,7 +26,9 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
     <Link
       href={href}
       className={`rounded-full border px-4 py-1.5 text-sm transition ${
-        active ? 'border-brand-orange bg-brand-orange text-background font-semibold' : 'border-border text-muted hover:text-text'
+        active
+          ? 'border-brand-orange bg-brand-orange font-semibold text-background'
+          : 'border-border text-muted hover:border-brand-orange/60 hover:text-text'
       }`}
     >
       {children}
@@ -53,46 +56,63 @@ export default async function TournamentsPage({ searchParams }: { searchParams: 
   const tournaments = (data ?? []) as TournamentSummary[];
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <p className="font-display text-xs tracking-[0.3em] text-muted">COMPETE</p>
-      <h1 className="font-display text-4xl font-black uppercase">Tournaments</h1>
-      <p className="mt-2 max-w-2xl text-muted">Free-entry Free Fire and Free Fire MAX competitions. Check the rules, scoring and schedule before you register.</p>
+    <main className="mx-auto max-w-6xl space-y-10 px-6 py-12">
+      <PageHeader
+        eyebrow="Compete"
+        title="Tournaments"
+        description="Free-entry Free Fire and Free Fire MAX competitions. Open a tournament to read its rules, scoring, and schedule before you register."
+        actions={<Link href="/getting-started" className="btn-secondary px-4 py-2 text-xs">New here? Start here</Link>}
+      />
 
-      <div className="mt-8 space-y-4">
-        <div className="flex flex-wrap gap-2">
-          <Chip href={filterHref(searchParams, { status: undefined })} active={!status}>All</Chip>
-          <Chip href={filterHref(searchParams, { status: 'upcoming' })} active={status === 'upcoming'}>Upcoming</Chip>
-          <Chip href={filterHref(searchParams, { status: 'live' })} active={status === 'live'}>Live</Chip>
-          <Chip href={filterHref(searchParams, { status: 'completed' })} active={status === 'completed'}>Completed</Chip>
+      <section className="glass space-y-5 p-6">
+        <div className="space-y-3">
+          <p className="text-xs uppercase tracking-wider text-muted">Status</p>
+          <div className="flex flex-wrap gap-2">
+            <Chip href={filterHref(searchParams, { status: undefined })} active={!status}>All</Chip>
+            <Chip href={filterHref(searchParams, { status: 'upcoming' })} active={status === 'upcoming'}>Upcoming</Chip>
+            <Chip href={filterHref(searchParams, { status: 'live' })} active={status === 'live'}>Live</Chip>
+            <Chip href={filterHref(searchParams, { status: 'completed' })} active={status === 'completed'}>Completed</Chip>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Chip href={filterHref(searchParams, { game: undefined })} active={!game}>All games</Chip>
-          {Object.entries(GAME_LABELS).map(([v, l]) => (
-            <Chip key={v} href={filterHref(searchParams, { game: v })} active={game === v}>{l}</Chip>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Chip href={filterHref(searchParams, { mode: undefined })} active={!mode}>All modes</Chip>
-          {Object.entries(MODE_LABELS).map(([v, l]) => (
-            <Chip key={v} href={filterHref(searchParams, { mode: v })} active={mode === v}>{l}</Chip>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-10">
-        {error ? (
-          <p className="text-sm text-status-live">Tournaments could not be loaded. Try again shortly.</p>
-        ) : tournaments.length === 0 ? (
-          <div className="glass p-8 text-center text-muted">No tournaments match these filters yet.</div>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {tournaments.map((t) => (
-              <TournamentCard key={t.id} t={t} />
+        <div className="space-y-3">
+          <p className="text-xs uppercase tracking-wider text-muted">Game</p>
+          <div className="flex flex-wrap gap-2">
+            <Chip href={filterHref(searchParams, { game: undefined })} active={!game}>All games</Chip>
+            {Object.entries(GAME_LABELS).map(([v, l]) => (
+              <Chip key={v} href={filterHref(searchParams, { game: v })} active={game === v}>{l}</Chip>
             ))}
           </div>
-        )}
-      </div>
-      <p className="mt-10 text-xs text-muted">Formats: {Object.values(FORMAT_LABELS).join(', ')}.</p>
+        </div>
+        <div className="space-y-3">
+          <p className="text-xs uppercase tracking-wider text-muted">Mode</p>
+          <div className="flex flex-wrap gap-2">
+            <Chip href={filterHref(searchParams, { mode: undefined })} active={!mode}>All modes</Chip>
+            {Object.entries(MODE_LABELS).map(([v, l]) => (
+              <Chip key={v} href={filterHref(searchParams, { mode: v })} active={mode === v}>{l}</Chip>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <p className="text-sm text-muted">
+        {error ? '' : `${tournaments.length} tournament${tournaments.length === 1 ? '' : 's'} found`}
+      </p>
+
+      {error ? (
+        <EmptyState title="Tournaments could not be loaded" description="Please refresh the page. If the problem continues, contact support." />
+      ) : tournaments.length === 0 ? (
+        <EmptyState
+          title="No tournaments match these filters"
+          description="Try clearing a filter, or check back soon. New events are announced here first."
+          action={{ href: '/tournaments', label: 'Clear filters' }}
+        />
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {tournaments.map((t) => (
+            <TournamentCard key={t.id} t={t} />
+          ))}
+        </div>
+      )}
     </main>
   );
 }

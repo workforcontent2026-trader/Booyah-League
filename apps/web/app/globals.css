@@ -6,6 +6,9 @@
   .glass {
     @apply rounded-card border border-border bg-surface/60 backdrop-blur-md;
   }
+  .glass-hover {
+    @apply rounded-card border border-border bg-surface/60 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-brand-orange/50 hover:shadow-glow;
+  }
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-button bg-brand-orange px-5 py-3
       font-display text-sm font-semibold uppercase tracking-wider text-background
@@ -17,6 +20,12 @@
       px-5 py-3 font-display text-sm font-semibold uppercase tracking-wider text-text
       transition hover:bg-brand-purple/20;
   }
+  .eyebrow {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.3em] text-brand-orange;
+  }
+  .field {
+    @apply w-full rounded-button border border-border bg-background px-4 py-3 text-text placeholder:text-muted focus:border-brand-orange focus:outline-none;
+  }
 }
 
 @layer base {
@@ -25,5 +34,20 @@
   }
   body {
     @apply font-body min-h-screen;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
   }
 }
