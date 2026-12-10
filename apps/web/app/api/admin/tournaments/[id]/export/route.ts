@@ -2,15 +2,22 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { ADMIN_ROLES, getSessionProfile } from '@/lib/auth/session';
 import { createClient } from '@/lib/supabase/server';
 
+interface MemberRow {
+  user_id: string;
+  is_active: boolean;
+  profiles: { username: string; full_name: string; ff_uid: string | null } | null;
+}
+
 interface ExportRow {
   registration_code: string;
   created_at: string;
-  teams: { name: string } | null;
-  registration_players: {
-    user_id: string;
-    is_active: boolean;
-    profiles: { username: string; full_name: string; ff_uid: string | null } | null;
-  }[];
+  teams: { name: string }[] | { name: string } | null;
+  registration_players: MemberRow[];
+}
+
+function teamName(team: ExportRow['teams']): string {
+  if (!team) return '';
+  return Array.isArray(team) ? team[0]?.name ?? '' : team.name;
 }
 
 function cell(value: string | null | undefined): string {
@@ -34,12 +41,14 @@ export async function GET(_request: NextRequest, { params }: { params: { id: str
 
   const header = ['registration_code', 'team', 'player_username', 'player_full_name', 'free_fire_uid', 'registered_at'];
   const lines = [header.map((h) => cell(h)).join(',')];
-  for (const r of (data ?? []) as ExportRow[]) {
+  const rows = (data ?? []) as unknown as ExportRow[];
+
+  for (const r of rows) {
     for (const m of r.registration_players.filter((x) => x.is_active)) {
       lines.push(
         [
           cell(r.registration_code),
-          cell(r.teams?.name),
+          cell(teamName(r.teams)),
           cell(m.profiles?.username),
           cell(m.profiles?.full_name),
           cell(m.profiles?.ff_uid),
