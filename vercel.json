@@ -1,1 +1,8 @@
-{ "framework": "nextjs", "installCommand": "npm install", "buildCommand": "npm run build -w @booyah/web" }
+{
+    "framework":  "nextjs",
+    "installCommand":  "npm install",
+    "buildCommand":  "npm run build -w @booyah/web",
+    "regions":  [
+                    "bom1"
+                ]
+}
