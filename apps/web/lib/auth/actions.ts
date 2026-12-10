@@ -113,7 +113,7 @@ export async function completeOnboarding(formData: FormData) {
 
   const parsed = onboardingSchema.safeParse(fieldsFrom(formData));
   if (!parsed.success) redirect(errorUrl('/onboarding', parsed.error.issues[0]?.message ?? 'Check the form.'));
-  const { username, fullName, dateOfBirth, state } = parsed.data;
+  const { username, fullName, dateOfBirth, state, phone } = parsed.data;
 
   const { error } = await supabase.from('profiles').insert({
     id: user.id,
@@ -121,6 +121,7 @@ export async function completeOnboarding(formData: FormData) {
     full_name: fullName,
     date_of_birth: dateOfBirth,
     state: state ?? null,
+    phone,
     country: 'IN',
   });
   if (error) {
@@ -147,7 +148,7 @@ export async function updateProfile(formData: FormData) {
     .update({
       full_name: v.fullName,
       username: v.username,
-      phone: v.phone ?? null,
+      phone: v.phone,
       state: v.state ?? null,
       preferred_game: v.preferredGame,
       ff_ign: v.ffIgn ?? null,

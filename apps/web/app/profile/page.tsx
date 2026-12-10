@@ -12,7 +12,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
   return (
     <main className="mx-auto max-w-2xl px-6 py-12">
       <h1 className="font-display text-3xl font-black uppercase">Your profile</h1>
-      <p className="mt-2 text-muted">Keep your Free Fire details accurate. Organizers use them to verify registrations.</p>
+      <p className="mt-2 text-muted">Keep your details accurate. Organizers use them to verify registrations. Fields marked required must be filled in.</p>
 
       {message && (
         <p role="status" className="mt-6 rounded-button border border-status-freeEntry/40 bg-status-freeEntry/10 px-4 py-3 text-sm">
@@ -26,9 +26,17 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
       )}
 
       <form action={updateProfile} className="glass mt-8 space-y-5 p-6">
-        <Field label="Full name" name="fullName" defaultValue={profile.full_name} required />
-        <Field label="Username" name="username" defaultValue={profile.username} required />
-        <Field label="Phone (optional)" name="phone" defaultValue={profile.phone ?? ''} type="tel" />
+        <Field label="Full name (required)" name="fullName" defaultValue={profile.full_name} required />
+        <Field label="Username (required)" name="username" defaultValue={profile.username} required />
+        <Field
+          label="Phone number (required)"
+          name="phone"
+          type="tel"
+          inputMode="numeric"
+          defaultValue={profile.phone ?? ''}
+          required
+          hint="10-digit Indian mobile number. Used for account security and tournament contact. Never shown publicly."
+        />
         <Field label="State (optional)" name="state" defaultValue={profile.state ?? ''} />
 
         <label className="block space-y-1.5">
@@ -46,8 +54,14 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
           </select>
         </label>
 
-        <Field label="Free Fire in-game name" name="ffIgn" defaultValue={profile.ff_ign ?? ''} />
-        <Field label="Free Fire UID" name="ffUid" defaultValue={profile.ff_uid ?? ''} inputMode="numeric" hint="Digits only. Used to prevent duplicate registrations." />
+        <Field label="Free Fire in-game name (optional)" name="ffIgn" defaultValue={profile.ff_ign ?? ''} />
+        <Field
+          label="Free Fire UID (required for tournaments)"
+          name="ffUid"
+          defaultValue={profile.ff_uid ?? ''}
+          inputMode="numeric"
+          hint="Digits only. Used to prevent duplicate registrations."
+        />
 
         <button className="btn-primary w-full" type="submit">
           Save changes

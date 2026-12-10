@@ -58,6 +58,8 @@ export default async function TournamentDetailPage({
     );
   } else if (!profile) {
     registerPanel = <Link href="/onboarding" className="btn-primary w-full">Complete your profile to register</Link>;
+  } else if (!profile.phone) {
+    registerPanel = <Link href='/profile' className='btn-primary w-full'>Add your phone number to register</Link>;
   } else if (!profile.ff_uid) {
     registerPanel = <Link href="/profile" className="btn-primary w-full">Add your Free Fire UID to register</Link>;
   } else if (myRegistration) {
