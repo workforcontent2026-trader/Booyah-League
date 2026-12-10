@@ -10,12 +10,14 @@ export async function SiteHeader() {
     <>
       <Link href="/tournaments" className="hover:text-text">Tournaments</Link>
       <Link href="/leaderboard" className="hover:text-text">Leaderboard</Link>
+      <Link href="/winners" className="hover:text-text">Winners</Link>
       <Link href="/help" className="hover:text-text">Help</Link>
       {user && profile && (
         <>
           <Link href="/teams" className="hover:text-text">Teams</Link>
           <Link href="/my-tournaments" className="hover:text-text">My tournaments</Link>
           <Link href="/notifications" className="hover:text-text">Notifications</Link>
+          <Link href="/stats" className="hover:text-text">My stats</Link>
         </>
       )}
       {isStaff && <Link href="/admin" className="text-brand-orange hover:text-text">Admin</Link>}
