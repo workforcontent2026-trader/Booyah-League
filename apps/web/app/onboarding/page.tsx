@@ -13,7 +13,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: S
   return (
     <AuthCard
       title="Complete your profile"
-      subtitle="Your account is signed in, but BOOYAH LEAGUE needs a few details before you can compete."
+      subtitle="Welcome. Add a few details so other players and organizers can recognize you."
       error={param(searchParams, 'error')}
     >
       <form action={completeOnboarding} className="space-y-4">
