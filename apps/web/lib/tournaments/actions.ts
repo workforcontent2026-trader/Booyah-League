@@ -51,6 +51,10 @@ function parseTournament(formData: FormData): Parsed {
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? 'Check the form.' };
 
   const values = normalize(parsed.data);
+  const oneHourAgo = Date.now() - 60 * 60 * 1000;
+  if (new Date(values.registrationDeadline).getTime() < oneHourAgo) {
+    return { ok: false, error: 'Registration deadline is in the past. Choose a date and time from today onward.' };
+  }
   if (new Date(values.registrationDeadline) > new Date(values.startsAt)) {
     return { ok: false, error: 'Registration must close before the tournament starts.' };
   }

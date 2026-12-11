@@ -77,8 +77,8 @@ export function TournamentForm({
         <Input name="mapName" label="Map" defaultValue={values.map_name ?? ''} />
         <Input name="maxEntrants" label="Maximum entrants" type="number" min={2} max={500} required defaultValue={values.max_entrants ?? 12} hint="Teams for duo and squad, players for solo." />
         <Input name="minAge" label="Minimum age" type="number" min={0} max={99} required defaultValue={values.min_age ?? 13} />
-        <Input name="registrationDeadline" label="Registration closes (India time)" type="datetime-local" required defaultValue={values.registration_deadline ?? ''} />
-        <Input name="startsAt" label="Starts (India time)" type="datetime-local" required defaultValue={values.starts_at ?? ''} />
+        <Input name="registrationDeadline" label="Registration closes (India time)" type="datetime-local" autoComplete="off" required defaultValue={values.registration_deadline ?? ''} />
+        <Input name="startsAt" label="Starts (India time)" type="datetime-local" autoComplete="off" required defaultValue={values.starts_at ?? ''} />
       </div>
 
       <div className="space-y-5 rounded-card border border-border p-5">
