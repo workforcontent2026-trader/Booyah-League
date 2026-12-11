@@ -1,4 +1,5 @@
 import { FORMAT_LABELS, GAME_LABELS, MODE_LABELS, TOURNAMENT_LABELS } from '@booyah/shared';
+import { DateQuickSet } from '@/components/DateQuickSet';
 
 export interface TournamentFormValues {
   title?: string;
@@ -60,6 +61,7 @@ export function TournamentForm({
     <form action={action} className="glass space-y-6 p-6">
       {id && <input type="hidden" name="id" value={id} />}
 
+      <DateQuickSet />
       <div className="grid gap-5 md:grid-cols-2">
         <div className="md:col-span-2">
           <Input name="title" label="Tournament title" required defaultValue={values.title} maxLength={120} />
