@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth/session';
 import { errorUrl } from '@/lib/config';
 import { createClient } from '@/lib/supabase/server';
+import { pushToTargets } from '@/lib/push/send';
 
 function str(formData: FormData, key: string): string {
   const v = formData.get(key);
@@ -56,6 +57,7 @@ export async function setRegistrationStatus(formData: FormData) {
     p_reason: reason,
   });
   if (error) redirect(`${back}?error=${encodeURIComponent(error.message)}`);
+  await pushToTargets({ registrationId: str(formData, 'registrationId') }, { title: 'Registration updated', body: 'Open My tournaments to see your latest status.', url: '/my-tournaments' });
   redirect(`${back}?message=${encodeURIComponent('Registration updated and logged.')}`);
 }
 
@@ -73,5 +75,6 @@ export async function publishAnnouncement(formData: FormData) {
   const supabase = createClient();
   const { error } = await supabase.rpc('publish_announcement', { p_title: title, p_body: body });
   if (error) redirect(errorUrl('/admin/announcements', error.message));
+  await pushToTargets({ everyone: true }, { title: 'New announcement', body: title, url: '/notifications' });
   redirect(`/admin/announcements?message=${encodeURIComponent('Announcement published to all active players.')}`);
 }

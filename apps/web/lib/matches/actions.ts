@@ -7,6 +7,7 @@ import { errorUrl } from '@/lib/config';
 import { istLocalToIso } from '@/lib/format';
 import { encryptSecret } from '@/lib/security/room-crypto';
 import { createClient } from '@/lib/supabase/server';
+import { pushToTargets } from '@/lib/push/send';
 
 function str(formData: FormData, key: string): string {
   const v = formData.get(key);
@@ -89,6 +90,7 @@ export async function setRoomCredentials(formData: FormData) {
     p_expires_at: expires,
   });
   if (error) redirect(errorUrl(base, friendly(error)));
+  await pushToTargets({ tournamentId }, { title: 'Room details posted', body: 'Open your match page to see the room during the listed window.', url: '/notifications' });
   redirect(`${base}?message=${encodeURIComponent('Room details saved. Confirmed players were notified.')}`);
 }
 
@@ -166,6 +168,7 @@ export async function recordResults(formData: FormData) {
   });
   if (error) redirect(errorUrl(base, friendly(error)));
 
+  await pushToTargets({ tournamentId }, { title: 'Results published', body: 'Check the standings for your tournament.', url: '/notifications' });
   redirect(`/admin/tournaments/${tournamentId}/matches?message=${encodeURIComponent('Results saved and logged.')}`);
 }
 
