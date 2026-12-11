@@ -47,7 +47,10 @@ function normalize(v: ReturnType<typeof tournamentSchema.parse>) {
 }
 
 function parseTournament(formData: FormData): Parsed {
-  const parsed = tournamentSchema.safeParse(fieldsFrom(formData));
+  const raw = fieldsFrom(formData);
+  raw.registrationDeadline = `${raw.registrationDeadlineDate ?? ''}T${raw.registrationDeadlineTime ?? ''}`;
+  raw.startsAt = `${raw.startsDate ?? ''}T${raw.startsTime ?? ''}`;
+  const parsed = tournamentSchema.safeParse(raw);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? 'Check the form.' };
 
   const values = normalize(parsed.data);

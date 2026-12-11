@@ -1,5 +1,4 @@
 import { FORMAT_LABELS, GAME_LABELS, MODE_LABELS, TOURNAMENT_LABELS } from '@booyah/shared';
-import { DateQuickSet } from '@/components/DateQuickSet';
 
 export interface TournamentFormValues {
   title?: string;
@@ -46,6 +45,19 @@ function Input({ name, label, hint, ...rest }: { name: string; label: string; hi
   );
 }
 
+function DateTime({ label, dateName, timeName, value }: { label: string; dateName: string; timeName: string; value?: string }) {
+  return (
+    <div className="space-y-1.5">
+      <span className="text-sm font-medium">{label}</span>
+      <div className="grid grid-cols-2 gap-2">
+        <input type="date" name={dateName} required defaultValue={value ? value.slice(0, 10) : ''} className={inputClass} aria-label={`${label}, date`} />
+        <input type="time" name={timeName} required defaultValue={value ? value.slice(11, 16) : ''} className={inputClass} aria-label={`${label}, time`} />
+      </div>
+      <span className="block text-xs text-muted">Choose the date from the calendar, then the time. India time.</span>
+    </div>
+  );
+}
+
 export function TournamentForm({
   action,
   values = {},
@@ -61,7 +73,6 @@ export function TournamentForm({
     <form action={action} className="glass space-y-6 p-6">
       {id && <input type="hidden" name="id" value={id} />}
 
-      <DateQuickSet />
       <div className="grid gap-5 md:grid-cols-2">
         <div className="md:col-span-2">
           <Input name="title" label="Tournament title" required defaultValue={values.title} maxLength={120} />
@@ -79,8 +90,8 @@ export function TournamentForm({
         <Input name="mapName" label="Map" defaultValue={values.map_name ?? ''} />
         <Input name="maxEntrants" label="Maximum entrants" type="number" min={2} max={500} required defaultValue={values.max_entrants ?? 12} hint="Teams for duo and squad, players for solo." />
         <Input name="minAge" label="Minimum age" type="number" min={0} max={99} required defaultValue={values.min_age ?? 13} />
-        <Input name="registrationDeadline" label="Registration closes (India time)" type="datetime-local" autoComplete="off" required defaultValue={values.registration_deadline ?? ''} />
-        <Input name="startsAt" label="Starts (India time)" type="datetime-local" autoComplete="off" required defaultValue={values.starts_at ?? ''} />
+        <DateTime label="Registration closes" dateName="registrationDeadlineDate" timeName="registrationDeadlineTime" value={values.registration_deadline} />
+        <DateTime label="Starts" dateName="startsDate" timeName="startsTime" value={values.starts_at} />
       </div>
 
       <div className="space-y-5 rounded-card border border-border p-5">
