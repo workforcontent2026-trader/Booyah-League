@@ -69,7 +69,10 @@ export async function signInWithGoogle() {
   const supabase = createClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: `${appUrl()}/auth/callback?next=/dashboard` },
+    options: {
+      redirectTo: `${appUrl()}/auth/callback?next=/dashboard`,
+      queryParams: { prompt: 'select_account' },
+    },
   });
   if (error || !data.url) redirect(errorUrl('/login', 'Google sign-in is not available right now.'));
   redirect(data.url);
