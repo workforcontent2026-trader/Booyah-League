@@ -3,6 +3,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { PwaRegister } from '@/components/PwaRegister';
+import { GlobalPending } from '@/components/GlobalPending';
 
 export const metadata: Metadata = {
   title: 'BOOYAH LEAGUE | PLAY. COMPETE. CONQUER.',
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="flex min-h-screen flex-col">
         <PwaRegister />
+        <GlobalPending />
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
