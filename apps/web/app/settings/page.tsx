@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { GAME_LABELS } from '@booyah/shared';
 import { PageHeader, Section } from '@/components/ui';
 import { PushToggle } from '@/components/PushToggle';
+import { InstallButton } from '@/components/InstallButton';
 import { requireProfile } from '@/lib/auth/session';
 import { signOut } from '@/lib/auth/actions';
 import { supportEmail } from '@/lib/config';
@@ -45,6 +46,7 @@ export default async function SettingsPage() {
       </Section>
 
       <PushToggle />
+      <InstallButton />
       <Section title="Manage">
         <div className="grid gap-4 sm:grid-cols-2">
           {links.map((l) => (
